@@ -18,26 +18,30 @@
         
         /* Navigasi Mode */
         .mode-nav {
-            display: flex; gap: 5px; margin-bottom: 15px; width: 100%; max-width: 350px;
-            background: #ecf0f1; padding: 5px; border-radius: 10px;
+            display: flex; gap: 4px; margin-bottom: 15px; width: 100%; max-width: 380px;
+            background: #ecf0f1; padding: 5px; border-radius: 10px; overflow-x: auto;
         }
         .mode-nav button {
-            flex: 1; padding: 10px 5px; font-size: 13px; border: none; border-radius: 8px;
-            background: transparent; color: #7f8c8d; cursor: pointer; font-weight: bold; transition: 0.3s;
+            flex: 1; padding: 8px 4px; font-size: 11px; border: none; border-radius: 8px;
+            background: transparent; color: #7f8c8d; cursor: pointer; font-weight: bold; transition: 0.3s; white-space: nowrap;
         }
         .mode-nav button.active { background: #3498db; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
-        .controls { margin-bottom: 15px; width: 100%; max-width: 350px; text-align: center;}
+        .controls { margin-bottom: 15px; width: 100%; max-width: 380px; text-align: center;}
         select { 
             width: 100%; padding: 10px; font-size: 15px; border-radius: 8px; 
             border: 1px solid #bdc3c7; outline: none; background: white; cursor: pointer;
         }
         
         /* Container Utama */
-        .app-section { display: none; width: 100%; max-width: 350px; flex-direction: column; align-items: center; }
+        .app-section { display: none; width: 100%; max-width: 380px; flex-direction: column; align-items: center; }
         .app-section.active { display: flex; }
 
-        /* --- CSS FLASHCARD --- */
+        /* Styling Ruby / Furigana */
+        ruby { ruby-align: center; }
+        rt { font-size: 10px; color: #e67e22; font-weight: normal; line-height: 1; }
+
+        /* Flashcard */
         .card { width: 100%; height: 220px; perspective: 1000px; cursor: pointer; }
         .card-inner { width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
         .card.flipped .card-inner { transform: rotateY(180deg); }
@@ -45,21 +49,20 @@
         .card-front { background-color: #ffffff; color: #2c3e50; }
         .card-back { background-color: #2c3e50; color: white; transform: rotateY(180deg); }
         .id-text { font-size: 24px; font-weight: bold; }
-        ruby { font-size: 32px; font-weight: bold; }
-        rt { font-size: 14px; color: #f39c12; font-weight: normal; }
+        .card-back ruby { font-size: 32px; font-weight: bold; }
+        .card-back rt { font-size: 14px; color: #f39c12; }
         .romaji { font-size: 15px; color: #bdc3c7; margin-top: 5px; }
         .hint { margin-top: 15px; font-size: 12px; color: #95a5a6; }
         .card-back .hint { color: #bdc3c7; }
         
-        /* Tombol Bawah Flashcard */
         .buttons { margin-top: 20px; display: flex; gap: 10px; width: 100%; }
         .btn-nav { flex: 1; padding: 12px; font-size: 15px; border: none; border-radius: 8px; background-color: #3498db; color: white; cursor: pointer; font-weight: bold; }
         .btn-nav:disabled { background-color: #bdc3c7; }
         
-        /* --- CSS KUIS & KANJI --- */
+        /* Kuis & Kanji */
         .quiz-box { width: 100%; background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); box-sizing: border-box; }
         .quiz-progress { text-align: center; font-size: 14px; color: #7f8c8d; margin-bottom: 10px; font-weight: bold; }
-        .quiz-question { font-size: 18px; color: #2c3e50; margin-bottom: 20px; text-align: center; line-height: 1.5; }
+        .quiz-question { font-size: 18px; color: #2c3e50; margin-bottom: 20px; text-align: center; line-height: 1.6; }
         .quiz-options { display: flex; flex-direction: column; gap: 10px; }
         .quiz-option { padding: 12px; font-size: 15px; background: #f8f9fa; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: 500; text-align: left; }
         .quiz-option:hover { background: #e8f4fd; border-color: #3498db; }
@@ -67,7 +70,30 @@
         .quiz-option.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; pointer-events: none;}
         .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
 
-        /* Layar Hasil Kuis */
+        /* Sub-navigasi Level Kanji */
+        .level-nav { display: flex; gap: 10px; margin-bottom: 15px; width: 100%; }
+        .level-btn { flex: 1; padding: 8px; border: 1px solid #3498db; border-radius: 6px; background: white; color: #3498db; font-weight: bold; cursor: pointer; }
+        .level-btn.active { background: #3498db; color: white; }
+
+        /* Susun Kata / Kalimat */
+        .scramble-target-box {
+            min-height: 65px; border: 2px dashed #bdc3c7; border-radius: 10px;
+            display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 8px; margin-bottom: 20px;
+            background: #fafbfc; align-items: center; justify-content: center;
+        }
+        .scramble-pool-box {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;
+        }
+        .word-chip {
+            background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+            padding: 6px 10px; font-size: 15px; font-weight: 600; color: #334155;
+            cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: 0.2s;
+            user-select: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .word-chip:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .word-chip.selected { opacity: 0.3; pointer-events: none; }
+
+        /* Layar Hasil */
         .result-box { display: none; text-align: center; width: 100%; background: white; border-radius: 15px; padding: 30px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .result-score { font-size: 48px; font-weight: bold; color: #3498db; margin: 10px 0; }
         .btn-restart { margin-top: 15px; padding: 12px 25px; font-size: 16px; border: none; border-radius: 8px; background-color: #2ecc71; color: white; cursor: pointer; font-weight: bold; width: 100%; }
@@ -81,17 +107,18 @@
     </div>
     <h1>shizuku no benkyou webusaito</h1>
 
-    <!-- Navigasi Mode -->
+    <!-- Navigasi Mode Utama -->
     <div class="mode-nav">
         <button id="btn-mode-flashcard" class="active" onclick="switchMode('flashcard')">📇 Hafalan</button>
         <button id="btn-mode-quiz" onclick="switchMode('quiz')">📝 Kuis Soal</button>
+        <button id="btn-mode-scramble" onclick="switchMode('scramble')">🧩 Susun Kalimat</button>
         <button id="btn-mode-kanji" onclick="switchMode('kanji')">⛩️ Tebak Kanji</button>
     </div>
 
     <!-- Pilihan Bab (Untuk Hafalan & Kuis) -->
     <div class="controls" id="chapter-controls">
         <select id="bab-select">
-            <!-- Pilihan diisi otomatis oleh JavaScript -->
+            <!-- Pilihan diisi otomatis -->
         </select>
     </div>
 
@@ -122,11 +149,8 @@
         <div class="quiz-box" id="quiz-container">
             <div class="quiz-progress" id="quiz-progress">Soal 1 / 10</div>
             <div class="quiz-question" id="quiz-question">Pertanyaan di sini...</div>
-            <div class="quiz-options" id="quiz-options">
-                <!-- Pilihan ganda dimuat otomatis -->
-            </div>
+            <div class="quiz-options" id="quiz-options"></div>
         </div>
-        <!-- Hasil Kuis -->
         <div class="result-box" id="quiz-result">
             <h2>Kuis Selesai! 🎉</h2>
             <p>Skor Anda:</p>
@@ -136,19 +160,52 @@
         </div>
     </div>
 
-    <!-- ================= SECTION 3: KANJI N5 ================= -->
-    <div id="kanji-section" class="app-section">
-        <div class="quiz-box" id="kanji-container">
-            <div class="quiz-progress" id="kanji-progress">Soal 1 / 10</div>
-            <div class="quiz-question" style="font-size: 60px; font-weight:bold; margin-bottom: 10px;" id="kanji-question">水</div>
-            <div style="text-align:center; margin-bottom:20px; color:#7f8c8d;">Apa arti / cara baca kanji ini?</div>
-            <div class="quiz-options" id="kanji-options">
-                <!-- Pilihan ganda dimuat otomatis -->
+    <!-- ================= SECTION 3: SUSUN KALIMAT (DENGAN PENGECOH) ================= -->
+    <div id="scramble-section" class="app-section">
+        <div class="controls" id="scramble-chapter-controls" style="display: none;">
+            <select id="scramble-bab-select" aria-label="Pilih bab susun kalimat"></select>
+        </div>
+        <div class="quiz-box" id="scramble-container">
+            <div class="quiz-progress" id="scramble-progress">Soal 1 / 50</div>
+            <div style="font-size: 13px; color: #7f8c8d; text-align: center; margin-bottom: 5px;">Terjemahan / Arti:</div>
+            <div class="quiz-question" id="scramble-prompt" style="font-size: 16px; margin-bottom: 15px; font-weight: bold;">Terjemahan di sini...</div>
+            
+            <div style="font-size: 12px; color: #7f8c8d; margin-bottom: 5px;">Susun balok kata (Awas ada kata pengecoh!):</div>
+            <div class="scramble-target-box" id="scramble-target"></div>
+            <div class="scramble-pool-box" id="scramble-pool"></div>
+
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button class="btn-nav" style="background-color: #e74c3c; font-size: 13px; padding: 10px;" onclick="resetScrambleCurrent()">Reset</button>
+                <button class="btn-nav" style="background-color: #2ecc71; font-size: 13px; padding: 10px;" onclick="checkScrambleAnswer()">Periksa ➡️</button>
             </div>
         </div>
-        <!-- Hasil Kanji -->
+
+        <div class="result-box" id="scramble-result">
+            <h2>Latihan Susun Kalimat Selesai! 🧩</h2>
+            <p>Skor Anda:</p>
+            <div class="result-score" id="scramble-score-text">100</div>
+            <p id="scramble-feedback-text">Hebat sekali!</p>
+            <button class="btn-restart" onclick="startScrambleQuiz()">🔄 Ulangi Latihan</button>
+        </div>
+    </div>
+
+    <!-- ================= SECTION 4: KANJI N5 & N4 ================= -->
+    <div id="kanji-section" class="app-section">
+        <!-- Sub Navigasi Level Kanji -->
+        <div class="level-nav">
+            <button class="level-btn active" id="btn-kanji-n5" onclick="selectKanjiLevel('N5')">Kanji N5</button>
+            <button class="level-btn" id="btn-kanji-n4" onclick="selectKanjiLevel('N4')">Kanji N4</button>
+        </div>
+
+        <div class="quiz-box" id="kanji-container">
+            <div class="quiz-progress" id="kanji-progress">Soal 1 / 10</div>
+            <div class="quiz-question" style="font-size: 50px; font-weight:bold; margin-bottom: 10px;" id="kanji-question">水</div>
+            <div style="text-align:center; margin-bottom:20px; color:#7f8c8d;">Apa arti / cara baca kanji ini?</div>
+            <div class="quiz-options" id="kanji-options"></div>
+        </div>
+
         <div class="result-box" id="kanji-result">
-            <h2>Latihan Selesai! ⛩️</h2>
+            <h2>Latihan Kanji Selesai! ⛩️</h2>
             <p>Skor Kanji Anda:</p>
             <div class="result-score" id="kanji-score-text">100</div>
             <button class="btn-restart" onclick="startKanjiQuiz()">🔄 Main Lagi</button>
@@ -156,12 +213,14 @@
     </div>
 
     <script>
-        // ================= DATA APLIKASI =================
-        
-        // 1. DATA KOTOBA (FLASHCARD)
-        // PASTIKAN ANDA MEM-PASTE KEMBALI KOTOBA BAB 1 SAMPAI 50 YANG SUDAH ANDA KUMPULKAN DI DALAM SINI!
+        // Helper Furigana
+        function f(kanji, furigana) {
+            return `<ruby>${kanji}<rt>${furigana}</rt></ruby>`;
+        }
+
+        // DATA KOTOBA FLASHCARD (BAB 1 - 50)
         const kotobaData = {
-               1: [
+              1: [
                 { id: "Saya", jp: "<ruby>私<rt>わたし</rt></ruby>", romaji: "watashi" },
                 { id: "Kami / Kita", jp: "<ruby>私達<rt>わたしたち</rt></ruby>", romaji: "watashitachi" },
                 { id: "Anda / Saudara", jp: "あなた", romaji: "anata" },
@@ -1722,10 +1781,9 @@
                 { id: "Terima kasih atas kerja kerasnya", jp: "お疲れ様でございました", romaji: "otsukaresama de gozaimashita" }
             ],
 
-            
         };
 
-        // 2. DATA KUIS (Berdasarkan Bab)
+        // DATA KUIS SOAL
         const quizData = {
             "Bab 1 - 5 (Campuran)": [
                 { q: "Arti dari kata 「<ruby>学生<rt>がくせい</rt></ruby>」 adalah...", options: ["Guru", "Siswa / Mahasiswa", "Pegawai perusahaan", "Dokter"], answer: 1 },
@@ -1867,9 +1925,261 @@
                 { q: "Arti dari kata 「いろいろいろ[な] (iroiro[na])」 adalah...", options: ["Sama", "Bermacam-macam", "Indah", "Baru"], answer: 1 },
                 { q: "Manakah struktur penulisan posisi yang benar dalam bahasa Jepang ('Di dalam tas')?", options: ["<ruby>中<rt>なか</rt></ruby>のかばん (naka no kaban)", "かばんの<ruby>中<rt>なか</rt></ruby> (kaban no naka)", "かばんのかばん (kaban no kaban)", "なかのかばん (naka no kaban)"], answer: 1 }
             ]
+
         };
 
-        // 3. DATA KANJI N5 (Untuk Kuis Tebak Kanji - 103 Kanji Lengkap JLPT N5 Akurat)
+        // DATA SUSUN KALIMAT (DENGAN PENGECOH / FAILS)
+        // DATA SUSUN KALIMAT BAB 1 - 5 (30 SOAL LENGKAP DENGAN PENGECOH)
+        const scrambleDataBab1to5 = [
+            // --- BAB 1 ---
+            { translation: "Saya adalah mahasiswa.", words: ["わたし", "は", f("学生", "がくせい"), "です"], distractors: ["が", f("先生", "せんせい")] },
+            { translation: "Bukan pegawai perusahaan.", words: [f("会社員", "かいしゃいん"), "では", "ありません"], distractors: ["です", "じゃ"] },
+            { translation: "Saudara Tanaka adalah orang Jepang.", words: [f("田中", "たなか") + "さん", "は", f("日本人", "にほんじん"), "です"], distractors: ["の", "か"] },
+            { translation: "Apakah Saudara Miller dokter?", words: ["ミラーさん", "は", f("医者", "いしゃ"), "ですか"], distractors: ["も", "の"] },
+            { translation: "Dia (orang itu) berumur 20 tahun.", words: ["あの" + f("人", "ひと"), "は", f("二十歳", "はたち"), "です"], distractors: [f("何歳", "なんさい"), "に"] },
+            { translation: "Saya juga orang Indonesia.", words: ["わたし", "も", "インドネシア" + f("人", "じん"), "です"], distractors: ["は", "ですか"] },
+            
+            // --- BAB 2 ---
+            { translation: "Ini adalah buku.", words: ["これ", "は", f("本", "ほん"), "です"], distractors: ["それ", "の"] },
+            { translation: "Buku ini adalah buku bahasa Jepang.", words: ["この", f("本", "ほん"), "は", f("日本語", "にほんご") + "の" + f("本", "ほん"), "です"], distractors: ["これ", "と"] },
+            { translation: "Jam tangan itu milik siapa?", words: ["その", f("時計", "とけい"), "は", "だれ", "の", "ですか"], distractors: ["どれ", "が"] },
+            { translation: "Apakah itu pensil?", words: ["それ", "は", f("鉛筆", "えんぴつ"), "ですか"], distractors: ["その", "も"] },
+            { translation: "Payung ini adalah milik saya.", words: ["この", f("傘", "かさ"), "は", "わたし", "の", "です"], distractors: ["か", f("本", "ほん")] },
+            { translation: "Bukan, bukan majalah.", words: ["いいえ", f("雑誌", "ざっし"), "じゃありません"], distractors: ["はい", "です"] },
+
+            // --- BAB 3 ---
+            { translation: "Kantor pos ada di sebelah sana.", words: [f("郵便局", "ゆうびんきょく"), "は", "あそこ", "です"], distractors: ["どこ", "に"] },
+            { translation: "Ruang rapat ada di lantai 2.", words: [f("会議室", "かいぎしつ"), "は", f("二階", "にかい"), "です"], distractors: [f("一階", "いっかい"), "で"] },
+            { translation: "Toilet ada di sebelah mana? (Sopan)", words: ["お" + f("手洗", "てあら") + "い", "は", "どちら", "ですか"], distractors: ["どこ", "の"] },
+            { translation: "Kamera ini harganya 5000 yen.", words: ["この", "カメラ", "は", f("五千円", "ごせんえん"), "です"], distractors: ["いくら", "を"] },
+            { translation: "Sepatu itu buatan negara mana?", words: ["その", f("靴", "くつ"), "は", "どこ", "の", "ですか"], distractors: ["どれ", "へ"] },
+            { translation: "Universitas ada di sini.", words: [f("大学", "だいがく"), "は", "ここ", "です"], distractors: ["これ", "へ"] },
+
+            // --- BAB 4 ---
+            { translation: "Saya bangun tidur setiap pagi jam 6.", words: ["わたし", "は", f("毎朝", "まいあさ"), f("六時", "ろくじ"), "に", f("起", "お") + "きます"], distractors: ["へ", f("寝", "ね") + "ます"] },
+            { translation: "Kemarin saya belajar bahasa Jepang.", words: ["きのう", f("日本語", "にほんご"), "を", f("勉強", "べんきょう") + "しました"], distractors: ["は", f("行", "い") + "きました"] },
+            { translation: "Bank buka dari jam 9 sampai jam 3.", words: [f("銀行", "ぎんこう"), "は", f("九時", "くじ"), "から", f("三時", "さんじ"), "まで", "です"], distractors: ["に", "を"] },
+            { translation: "Hari ini hari apa?", words: ["きょう", "は", f("何曜日", "なんようび"), "ですか"], distractors: [f("何時", "なんじ"), "に"] },
+            { translation: "Malam kemarin saya tidak tidur.", words: [f("昨日", "きのう") + "の" + f("夜", "よる"), "わたし", "は", f("寝", "ね") + "ませんでした"], distractors: [f("起", "お") + "きました", "に"] },
+            { translation: "Istirahat siang dari jam 12.", words: [f("昼休", "ひるやす") + "み", "は", f("十二時", "じゅうにじ"), "から", "です"], distractors: ["まで", "に"] },
+
+            // --- BAB 5 ---
+            { translation: "Saya pergi ke kantor pos.", words: ["わたし", "は", f("郵便局", "ゆうびんきょく"), "へ", f("行", "い") + "きます"], distractors: ["を", f("来", "き") + "ます"] },
+            { translation: "Saya datang ke Jepang sendirian.", words: [f("一人", "ひとり"), "で", f("日本", "にほん"), "へ", f("来", "き") + "ました"], distractors: ["と", f("帰", "かえ") + "りました"] },
+            { translation: "Pulang ke rumah naik kereta.", words: [f("電車", "でんしゃ"), "で", "うち", "へ", f("帰", "かえ") + "ります"], distractors: ["に", f("行", "い") + "きます"] },
+            { translation: "Pergi ke kampus bersama teman.", words: [f("友達", "ともだち"), "と", f("学校", "がっこう"), "へ", f("行", "い") + "きます"], distractors: ["で", "も"] },
+            { translation: "Kapan Anda pergi ke Bali?", words: ["いつ", "バリ", "へ", f("行", "い") + "きますか"], distractors: ["どこ", "で"] },
+            { translation: "Minggu depan saya pergi ke rumah sakit.", words: [f("来週", "らいしゅう"), "わたし", "は", f("病院", "びょういん"), "へ", f("行", "い") + "きます"], distractors: [f("先週", "せんしゅう"), "を"] },
+       
+            // --- BAB 6 (Diperpanjang & Lebih Menantang) ---
+            { translation: "Besok pagi, saya akan makan roti dan telur di kantin.", words: [f("明日", "あした"), "の", f("朝", "あさ"), "わたし", "は", f("食堂", "しょくどう"), "で", "パン", "と", f("卵", "たまご"), "を", f("食", "た") + "べます"], distractors: ["に", f("飲", "の") + "みます"] },
+            
+            { translation: "Kemarin malam, saya minum jus apel bersama teman.", words: [f("昨日", "きのう"), "の", f("夜", "よる"), f("友達", "ともだち"), "と", "りんごジュース", "を", f("飲", "の") + "みました"], distractors: ["で", f("見", "み") + "ました"] },
+            
+            { translation: "Setiap hari Minggu, saya membeli sepatu dan kemeja di toserba.", words: [f("日曜日", "にちようび"), "に", "デパート", "で", f("靴", "くつ"), "と", "シャツ", "を", f("買", "か") + "います"], distractors: ["へ", f("行", "い") + "きます"] },
+            
+            { translation: "Tadi malam, apakah kamu menonton film Jepang di kamar?", words: [f("昨日", "きのう"), "の", f("夜", "よる"), f("部屋", "へや"), "で", f("日本", "にほん"), "の", f("映画", "えいが"), "を", f("見", "み") + "ましたか"], distractors: ["に", f("読", "よ") + "みました"] },
+            
+            { translation: "Mari kita minum bir bersama di stasiun malam ini.", words: [f("今晩", "こんばん"), f("駅", "えき"), "で", f("一緒", "いっしょ") + "に", "ビール", "を", f("飲", "の") + "みましょう"], distractors: ["へ", f("買", "か") + "いましょう"] },
+            
+            { translation: "Maukah kamu makan siang bersama saya besok?", words: [f("明日", "あした"), "わたし", "と", f("一緒", "いっしょ") + "に", f("昼", "ひる") + "ごはん", "を", f("食", "た") + "べませんか"], distractors: ["で", "しますか"] },
+            
+            { translation: "Tadi pagi saya tidak makan apapun.", words: [f("今朝", "けさ"), "わたし", "は", f("何", "なに"), "も", f("食", "た") + "べませんでした"], distractors: ["を", f("飲", "の") + "みません"] },
+            
+            { translation: "Kemarin, saya menulis surat bahasa Jepang di perpustakaan.", words: [f("昨日", "きのう"), f("図書館", "としょかん"), "で", f("日本語", "にほんご"), "の", f("手紙", "てがみ"), "を", f("書", "か") + "きました"], distractors: ["に", f("読", "よ") + "みました"] },
+            
+            { translation: "Setiap hari, saya mengerjakan PR bahasa Jepang di sekolah.", words: [f("毎日", "まいにち"), f("学校", "がっこう"), "で", f("日本語", "にほんご"), "の", f("宿題", "しゅくだい"), "を", "します"], distractors: ["へ", "あります"] },
+            
+            { translation: "Maukah kamu bermain tenis bersama di taman besok?", words: [f("明日", "あした"), f("公園", "こうえん"), "で", f("一緒", "いっしょ") + "に", "テニス", "を", "しませんか"], distractors: ["に", "しますか"] },
+            
+            { translation: "Siang ini, saya akan memotret bunga di halaman.", words: [f("今日", "きょう"), "の", f("午後", "ごご"), f("庭", "にわ"), "で", f("花", "はな"), "の", f("写真", "しゃしん"), "を", f("撮", "と") + "ります"], distractors: ["に", f("見", "み") + "ます"] },
+            
+            { translation: "Tadi malam saya bertemu teman di restoran.", words: [f("昨日", "きのう"), "の", f("夜", "よる"), "レストラン", "で", f("友達", "ともだち"), "に", f("会", "あ") + "いました"], distractors: ["を", f("行", "い") + "きました"] },
+            
+            { translation: "Kemarin saya tidak melakukan apapun di rumah.", words: [f("昨日", "きのう"), "うち", "で", f("何", "なに"), "も", "しませんでした"], distractors: ["を", "ありませんでした"] },
+            
+            { translation: "Mari kita beristirahat sebentar di kantin.", words: [f("食堂", "しょくどう"), "で", f("少", "すこ") + "し", f("休", "やす") + "みましょう"], distractors: ["に", f("寝", "ね") + "ましょう"] },
+            
+            { translation: "Apakah Saudara Tanaka merokok di lobi?", words: [f("田中", "たなか") + "さん", "は", "ロビー", "で", "たばこ", "を", f("吸", "す") + "いますか"], distractors: ["に", f("飲", "の") + "みますか"] },
+            
+            { translation: "Besok, saya akan membeli kemeja dan sepatu di supermarket.", words: [f("明日", "あした"), "スーパー", "で", "シャツ", "と", f("靴", "くつ"), "を", f("買", "か") + "います"], distractors: ["へ", f("見", "み") + "ます"] },
+            
+            { translation: "Tadi pagi saya minum kopi di kamar.", words: [f("今朝", "けさ"), f("部屋", "へや"), "で", "コーヒー", "を", f("飲", "の") + "みました"], distractors: ["に", f("食", "た") + "べました"] },
+            
+            { translation: "Hari Minggu kemarin, saya mendengarkan CD bahasa Jepang.", words: [f("日曜日", "にちようび"), "わたし", "は", f("日本語", "にほんご"), "の", "CD", "を", f("聞", "き") + "きました"], distractors: ["で", f("書", "か") + "きました"] },
+            
+            { translation: "Maukah melihat bunga sakura bersama di taman?", words: [f("公園", "こうえん"), "で", f("一緒", "いっしょ") + "に", f("桜", "さくら"), "を", f("見", "み") + "ませんか"], distractors: ["に", f("見", "み") + "ましょう"] },
+            
+            { translation: "Mari kita makan siang bersama di restoran besok.", words: [f("明日", "あした"), "レストラン", "で", f("一緒", "いっしょ") + "に", f("昼", "ひる") + "ごはん", "を", f("食", "た") + "べましょう"], distractors: ["に", f("行", "い") + "きましょう"] },
+       
+            // --- BAB 7 (Alat, Memberi/Menerima, Sudah/Belum) ---
+            { translation: "Saya makan nasi menggunakan sumpit.", words: ["わたし", "は", "はし", "で", "ごはん", "を", f("食", "た") + "べます"], distractors: ["に", f("飲", "の") + "みます"] },
+            
+            { translation: "Saya menulis laporan menggunakan komputer.", words: ["パソコン", "で", "レポート", "を", f("書", "か") + "きました"], distractors: ["に", f("読", "よ") + "みました"] },
+            
+            { translation: "\"Thank you\" dalam bahasa Jepang adalah \"Arigatou\".", words: ["「Thank you」", "は", f("日本語", "にほんご"), "で", "「ありがとう」", "です"], distractors: ["に", "を"] },
+            
+            { translation: "Saya memotong kertas menggunakan gunting.", words: ["わたし", "は", "はさみ", "で", f("紙", "かみ"), "を", f("切", "き") + "ります"], distractors: ["へ", f("買", "か") + "います"] },
+            
+            { translation: "Saya menelepon keluarga menggunakan ponsel.", words: ["ケータイ", "で", f("家族", "かぞく"), "に", f("電話", "でんわ"), "を", "かけます"], distractors: ["を", "します"] },
+            
+            { translation: "Saya memberikan bunga kepada ibu.", words: ["わたし", "は", f("母", "はは"), "に", f("花", "はな"), "を", "あげました"], distractors: ["で", "もらいました"] },
+            
+            { translation: "Saudara Kimura meminjamkan buku kepada Saudara Yamada.", words: [f("木村", "きむら") + "さん", "は", f("山田", "やまだ") + "さん", "に", f("本", "ほん"), "を", f("貸", "か") + "しました"], distractors: ["が", f("借", "か") + "りました"] },
+            
+            { translation: "Saya mengajarkan bahasa Inggris kepada Saudara Sato.", words: ["わたし", "は", f("佐藤", "さとう") + "さん", "に", f("英語", "えいご"), "を", f("教", "おし") + "えます"], distractors: ["で", f("習", "なら") + "います"] },
+            
+            { translation: "Saya menerima surat dari teman.", words: ["わたし", "は", f("友達", "ともだち"), "に", f("手紙", "てがみ"), "を", "もらいました"], distractors: ["で", "あげました"] },
+            
+            { translation: "Saya meminjam CD dari Saudari Karina.", words: ["わたし", "は", "カリナさん", "に", "CD", "を", f("借", "か") + "りました"], distractors: ["へ", f("貸", "か") + "しました"] },
+            
+            { translation: "Saya belajar bahasa Mandarin dari Saudara Wang.", words: ["わたし", "は", "ワンさん", "に", f("中国語", "ちゅうごくご"), "を", f("習", "なら") + "いました"], distractors: ["で", f("教", "おし") + "えました"] },
+            
+            { translation: "Apakah kamu sudah membeli tiket shinkansen?", words: ["もう", f("新幹線", "しんかんせん"), "の", f("切符", "きっぷ"), "を", f("買", "か") + "いましたか"], distractors: ["まだ", "です"] },
+            
+            { translation: "Ya, saya sudah membelinya.", words: ["はい", "もう", f("買", "か") + "いました"], distractors: ["まだ", "です"] },
+            
+            { translation: "Belum, saya belum membelinya.", words: ["いいえ", "まだ", "です"], distractors: ["もう", "じゃありません"] },
+            
+            { translation: "Saya mengirim barang ini menggunakan pos udara.", words: ["航空便", "こうくうびん", "で", "この", f("荷物", "にもつ"), "を", f("送", "おく") + "ります"], distractors: ["に", f("見", "み") + "ます"] },
+            
+            { translation: "Saya mendapat hadiah dari perusahaan.", words: ["わたし", "は", f("会社", "かいしゃ"), "から", "プレゼント", "を", "もらいました"], distractors: ["まで", "あげました"] },
+            
+            { translation: "Kemarin saya mengirim email kepada pacar.", words: [f("昨日", "きのう"), "わたし", "は", f("恋人", "こいびと"), "に", "メール", "を", f("送", "おく") + "りました"], distractors: ["で", "もらいました"] },
+            
+            { translation: "Apakah kamu sudah makan siang?", words: ["もう", f("昼", "ひる") + "ごはん", "を", f("食", "た") + "べましたか"], distractors: ["まだ", f("見", "み") + "ましたか"] },
+            
+            { translation: "Tadi pagi, saya menulis surat menggunakan bolpoin.", words: [f("今朝", "けさ"), "ボールペン", "で", f("手紙", "てがみ"), "を", f("書", "か") + "きました"], distractors: ["に", f("読", "よ") + "みました"] },
+            
+            { translation: "Saya memberikan cokelat kepada guru.", words: ["わたし", "は", f("先生", "せんせい"), "に", "チョコレート", "を", "あげました"], distractors: ["で", "もらいました"] },
+
+            // --- BAB 8 (Kata Sifat Na & I, Sangat/Tidak Begitu) ---
+            { translation: "Saudara Ian adalah orang yang tampan.", words: ["イーさん", "は", "ハンサムな", f("人", "ひと"), "です"], distractors: ["ハンサム", "が"] },
+            
+            { translation: "Tokyo tidak sepi.", words: [f("東京", "とうきょう"), "は", f("静", "しず") + "か", "じゃありません"], distractors: ["静かな", "くないです"] },
+            
+            { translation: "Buku ini sangat menarik.", words: ["この", f("本", "ほん"), "は", "とても", "おもしろいです"], distractors: ["あまり", "おもしろいな"] },
+            
+            { translation: "Kamar saya tidak begitu luas.", words: ["わたし", "の", f("部屋", "へや"), "は", "あまり", f("広", "ひろ") + "くないです"], distractors: ["とても", f("広", "ひろ") + "いじゃありません"] },
+            
+            { translation: "Bunga sakura sangat indah.", words: [f("桜", "さくら"), "は", "とても", "きれいです"], distractors: ["きれいな", "あまり"] },
+            
+            { translation: "Makanan Jepang lezat.", words: [f("日本", "にほん"), "の", f("食", "た") + "べ" + f("物", "もの"), "は", "おいしいです"], distractors: ["おいしいな", "が"] },
+            
+            { translation: "Bagaimana kehidupan di Jepang?", words: [f("日本", "にほん"), "の", f("生活", "せいかつ"), "は", "どうですか"], distractors: ["どんな", "どれ"] },
+            
+            { translation: "Sangat sibuk, tetapi menyenangkan.", words: ["とても", f("忙", "いそが") + "しいですが", f("楽", "たの") + "しいです"], distractors: ["あまり", "忙しいな"] },
+            
+            { translation: "Mobil itu adalah mobil yang baru.", words: ["あの", f("車", "くるま"), "は", f("新", "あたら") + "しい", f("車", "くるま"), "です"], distractors: ["新しいな", "その"] },
+            
+            { translation: "Nara adalah kota yang terkenal.", words: [f("奈良", "なら"), "は", f("有名", "ゆうめい") + "な", f("町", "まち"), "です"], distractors: ["有名い", "が"] },
+            
+            { translation: "Pekerjaan ini tidak begitu sibuk.", words: ["この", f("仕事", "しごと"), "は", "あまり", f("忙", "いそが") + "しくないです"], distractors: ["とても", f("忙", "いそが") + "しいじゃありません"] },
+            
+            { translation: "Kamera ini murah.", words: ["この", "カメラ", "は", f("安", "やす") + "いです"], distractors: ["安いな", "を"] },
+            
+            { translation: "Saudari Maria adalah orang yang baik hati.", words: ["マリアさん", "は", f("親切", "しんせつ") + "な", f("人", "ひと"), "です"], distractors: ["親切い", "の"] },
+            
+            { translation: "Gunung Fuji adalah gunung yang tinggi.", words: [f("富士山", "ふじさん"), "は", f("高", "たか") + "い", f("山", "やま"), "です"], distractors: ["高いな", "が"] },
+            
+            { translation: "Tokyo adalah kota yang ramai.", words: [f("東京", "とうきょう"), "は", "にぎやかな", f("町", "まち"), "です"], distractors: ["にぎやかい", "へ"] },
+            
+            { translation: "Cuaca hari ini sangat bagus.", words: [f("今日", "きょう"), "の", f("天気", "てんき"), "は", "とても", "いいです"], distractors: ["あまり", "いいな"] },
+            
+            { translation: "Tas ini tidak begitu mahal.", words: ["この", "かばん", "は", "あまり", f("高", "たか") + "くないです"], distractors: ["とても", f("高", "たか") + "いじゃありません"] },
+            
+            { translation: "Teh ini panas.", words: ["この", "お" + f("茶", "ちゃ"), "は", f("熱", "あつ") + "いです"], distractors: ["熱いな", "が"] },
+            
+            { translation: "Bapak Watt adalah guru yang baik.", words: ["ワットさん", "は", "いい", f("先生", "せんせい"), "です"], distractors: ["いいな", "を"] },
+            
+            { translation: "Perusahaan ini tidak besar.", words: ["この", f("会社", "かいしゃ"), "は", f("大", "おお") + "きくないです"], distractors: ["大きいじゃありません", "の"] },
+      
+            // --- BAB 9 (Mengerti, Memiliki, Suka/Pintar, Alasan ~kara) ---
+            { translation: "Saya mengerti bahasa Jepang.", words: ["わたし", "は", f("日本語", "にほんご"), "が", "わかります"], distractors: ["を", "あります"] },
+            
+            { translation: "Saudara Yamada suka daging.", words: [f("山田", "やまだ") + "さん", "は", f("肉", "にく"), "が", f("好", "す") + "きです"], distractors: ["を", "好きな"] },
+            
+            { translation: "Saya tidak punya uang.", words: ["わたし", "は", "お" + f("金", "かね"), "が", "ありません"], distractors: ["いません", "を"] },
+            
+            { translation: "Istri saya pandai bernyanyi.", words: [f("妻", "つま"), "は", f("歌", "うた"), "が", f("上手", "じょうず"), "です"], distractors: ["を", "上手な"] },
+            
+            { translation: "Saya tidak pandai berolahraga.", words: ["わたし", "は", "スポーツ", "が", f("下手", "へた"), "じゃありません"], distractors: ["を", "下手くない"] },
+            
+            { translation: "Anda suka olahraga yang seperti apa?", words: ["どんな", "スポーツ", "が", f("好", "す") + "きですか"], distractors: ["どう", "を"] },
+            
+            { translation: "Saya sangat mengerti bahasa Inggris.", words: ["わたし", "は", f("英語", "えいご"), "が", "よく", "わかります"], distractors: ["たくさん", "を"] },
+            
+            { translation: "Saya punya banyak uang.", words: ["わたし", "は", "お" + f("金", "かね"), "が", "たくさん", "あります"], distractors: ["よく", "います"] },
+            
+            { translation: "Saya sama sekali tidak mengerti bahasa Prancis.", words: ["わたし", "は", "フランス" + f("語", "ご"), "が", f("全然", "ぜんぜん"), "わかりません"], distractors: ["あまり", "わかります"] },
+            
+            { translation: "Saya sedikit mengerti bahasa Jepang.", words: ["わたし", "は", f("日本語", "にほんご"), "が", f("少", "すこ") + "し", "わかります"], distractors: ["全然", "たくさん"] },
+            
+            { translation: "Saya tidak punya waktu.", words: ["わたし", "は", f("時間", "じかん"), "が", "ありません"], distractors: ["いません", "を"] },
+            
+            { translation: "Karena sibuk, saya tidak menonton TV.", words: [f("忙", "いそが") + "しいですから", "テレビ", "を", f("見", "み") + "ません"], distractors: ["からは", "が"] },
+            
+            { translation: "Kenapa tidak membaca koran?", words: ["どうして", f("新聞", "しんぶん"), "を", f("読", "よ") + "みませんか"], distractors: ["どんな", "が"] },
+            
+            { translation: "Karena tidak ada waktu.", words: [f("時間", "じかん"), "が", "ありませんから"], distractors: ["からは", "いません"] },
+            
+            { translation: "Saya benci ikan.", words: ["わたし", "は", f("魚", "さかな"), "が", f("嫌", "きら") + "いです"], distractors: ["を", "嫌いな"] },
+            
+            { translation: "Saya lumayan mengerti bahasa Mandarin.", words: ["わたし", "は", f("中国語", "ちゅうごくご"), "が", "だいたい", "わかります"], distractors: ["たくさん", "あまり"] },
+            
+            { translation: "Suami saya tidak begitu suka sayuran.", words: [f("夫", "おっと"), "は", f("野菜", "やさい"), "が", "あまり", f("好", "す") + "きじゃありません"], distractors: ["好きないです", "を"] },
+            
+            { translation: "Kenapa kamu pulang cepat?", words: ["どうして", f("早", "はや") + "く", f("帰", "かえ") + "りますか"], distractors: ["どんな", "早い"] },
+            
+            { translation: "Karena besok adalah hari libur.", words: [f("明日", "あした"), "は", f("休", "やす") + "みですから"], distractors: ["休みです", "からは"] },
+            
+            { translation: "Saya punya janji malam ini.", words: [f("今晩", "こんばん"), f("約束", "やくそく"), "が", "あります"], distractors: ["います", "を"] },
+
+            // --- BAB 10 (Ada/Keberadaan, Benda Mati vs Makhluk Hidup, Posisi) ---
+            { translation: "Ada komputer di kamar.", words: [f("部屋", "へや"), "に", "パソコン", "が", "あります"], distractors: ["います", "で"] },
+            
+            { translation: "Ada anjing di luar.", words: [f("外", "そと"), "に", f("犬", "いぬ"), "が", "います"], distractors: ["あります", "で"] },
+            
+            { translation: "Saudara Miller ada di ruang rapat.", words: ["ミラーさん", "は", f("会議室", "かいぎしつ"), "に", "います"], distractors: ["あります", "で"] },
+            
+            { translation: "Telepon umum ada di mana?", words: [f("公衆電話", "こうしゅうでんわ"), "は", "どこ", "に", "ありますか"], distractors: ["いますか", "で"] },
+            
+            { translation: "Buku ada di atas meja.", words: [f("本", "ほん"), "は", f("机", "つくえ"), "の", f("上", "うえ"), "に", "あります"], distractors: ["下", "います"] },
+            
+            { translation: "Ada kucing di bawah kursi.", words: [f("椅子", "いす"), "の", f("下", "した"), "に", f("猫", "ねこ"), "が", "います"], distractors: ["あります", "で"] },
+            
+            { translation: "Di sebelah stasiun ada bank.", words: [f("駅", "えき"), "の", f("隣", "となり"), "に", f("銀行", "ぎんこう"), "が", "あります"], distractors: ["います", "中"] },
+            
+            { translation: "Di antara bank dan kantor pos ada taman.", words: [f("銀行", "ぎんこう"), "と", f("郵便局", "ゆうびんきょく"), "の", f("間", "あいだ"), "に", f("公園", "こうえん"), "が", "あります"], distractors: ["中", "います"] },
+            
+            { translation: "Ada orang di depan mobil.", words: [f("車", "くるま"), "の", f("前", "まえ"), "に", f("人", "ひと"), "が", "います"], distractors: ["後ろ", "あります"] },
+            
+            { translation: "Ada pohon sakura di belakang rumah.", words: ["うち", "の", f("後", "うし") + "ろ", "に", f("桜", "さくら"), "の", f("木", "き"), "が", "あります"], distractors: ["前", "います"] },
+            
+            { translation: "Di dalam kulkas tidak ada apa-apa.", words: [f("冷蔵庫", "れいぞうこ"), "の", f("中", "なか"), "に", f("何", "なに"), "も", "ありません"], distractors: ["誰も", "いません"] },
+            
+            { translation: "Tidak ada siapa-siapa di kantor.", words: [f("事務所", "じむしょ"), "に", f("誰", "だれ"), "も", "いません"], distractors: ["何も", "ありません"] },
+            
+            { translation: "Kantor pos ada di dekat sini.", words: [f("郵便局", "ゆうびんきょく"), "は", "この", f("近", "ちか") + "く", "に", "あります"], distractors: ["います", "で"] },
+            
+            { translation: "Di taman ada anak-anak.", words: [f("公園", "こうえん"), "に", f("子供", "こども"), "が", "います"], distractors: ["あります", "で"] },
+            
+            { translation: "Di atas meja ada foto dan surat (dan lain-lain).", words: [f("机", "つくえ"), "の", f("上", "うえ"), "に", f("写真", "しゃしん"), "や", f("手紙", "てがみ"), "が", "あります"], distractors: ["と", "います"] },
+            
+            { translation: "Ada anak laki-laki di sebelah kanan pintu.", words: ["ドア", "の", f("右", "みぎ"), "に", f("男", "おとこ") + "の" + f("子", "こ"), "が", "います"], distractors: ["あります", "左"] },
+            
+            { translation: "Kucing ada di mana?", words: [f("猫", "ねこ"), "は", "どこ", "に", "いますか"], distractors: ["ありますか", "で"] },
+            
+            { translation: "Ada rak buku di sebelah kiri tempat tidur.", words: ["ベッド", "の", f("左", "ひだり"), "に", f("本棚", "ほんだな"), "が", "あります"], distractors: ["います", "右"] },
+            
+            { translation: "Saudara Yamada tidak ada di ruang kelas.", words: [f("山田", "やまだ") + "さん", "は", f("教室", "きょうしつ"), "に", "いません"], distractors: ["ありません", "で"] },
+            
+            { translation: "Di dalam kotak itu ada apa?", words: ["その", f("箱", "はこ"), "の", f("中", "なか"), "に", f("何", "なに"), "が", "ありますか"], distractors: ["誰", "いますか"] }
+        ];
+        
+        
+
+        // DATA KANJI N5
         const kanjiN5Data = [
             // Angka & Uang (14 Kanji)
             { kanji: "一", arti: "Satu (Ichi)" }, { kanji: "二", arti: "Dua (Ni)" }, { kanji: "三", arti: "Tiga (San)" },
@@ -1938,38 +2248,93 @@
             { kanji: "社", arti: "Perusahaan / Kuil (Sha)" }
         ];
 
-        // ================= STATE & LOGIC =================
+
+       // DATA KANJI N4 (40 Kanji N4 Umum)
+        const kanjiN4Data = [
+            { kanji: "犬", arti: "Anjing (Inu/Ken)", ruby: f("犬", "いぬ") },
+            { kanji: "不", arti: "Tidak / Bukan (Fu/Bu)", ruby: f("不", "ふ") },
+            { kanji: "服", arti: "Pakaian / Baju (Fuku)", ruby: f("服", "ふく") },
+            { kanji: "悪", arti: "Buruk / Jahat (Waru/Aku)", ruby: f("悪", "わる") },
+            { kanji: "安", arti: "Murah / Aman (Yasu/An)", ruby: f("安", "やす") },
+            { kanji: "医", arti: "Medis / Dokter (I)", ruby: f("医", "い") },
+            { kanji: "音", arti: "Suara (Oto/On)", ruby: f("音", "おと") },
+            { kanji: "楽", arti: "Menyenangkan / Musik (Tano/Gaku)", ruby: f("楽", "たの") },
+            { kanji: "海", arti: "Laut (Umi/Kai)", ruby: f("海", "うみ") },
+            { kanji: "外", arti: "Luar (Soto/Gai)", ruby: f("外", "そと") },
+            { kanji: "歌", arti: "Lagu / Menyanyi (Uta/Ka)", ruby: f("歌", "うた") },
+            { kanji: "花", arti: "Bunga (Hana/Ka)", ruby: f("花", "はな") },
+            { kanji: "夏", arti: "Musim Panas (Natsu/Ka)", ruby: f("夏", "なつ") },
+            { kanji: "春", arti: "Musim Semi (Haru/Shun)", ruby: f("春", "はる") },
+            { kanji: "秋", arti: "Musim Gugur (Aki/Shuu)", ruby: f("秋", "あき") },
+            { kanji: "冬", arti: "Musim Dingin (Fuyu/Tou)", ruby: f("冬", "ふゆ") },
+            { kanji: "家", arti: "Rumah (Ie/Ka)", ruby: f("家", "いえ") },
+            { kanji: "牛", arti: "Sapi (Ushi/Gyuu)", ruby: f("牛", "うし") },
+            { kanji: "兄", arti: "Kakak Laki-laki (Ani/Kyou)", ruby: f("兄", "あに") },
+            { kanji: "弟", arti: "Adik Laki-laki (Otouto/Tei)", ruby: f("弟", "おとうと") },
+            { kanji: "姉", arti: "Kakak Perempuan (Ane/Shi)", ruby: f("姉", "あね") },
+            { kanji: "妹", arti: "Adik Perempuan (Imouto/Mai)", ruby: f("妹", "いもうと") },
+            { kanji: "言", arti: "Berkata (I/Gen)", ruby: f("言", "い") },
+            { kanji: "心", arti: "Hati (Kokoro/Shin)", ruby: f("心", "こころ") },
+            { kanji: "答", arti: "Jawaban (Kota/Tou)", ruby: f("答", "こた") },
+            { kanji: "朝", arti: "Pagi (Asa/Chou)", ruby: f("朝", "あさ") },
+            { kanji: "昼", arti: "Siang (Hiru/Chuu)", ruby: f("昼", "ひる") },
+            { kanji: "夜", arti: "Malam (Yoru/Ya)", ruby: f("夜", "よる") },
+            { kanji: "店", arti: "Toko (Mise/Ten)", ruby: f("店", "みせ") },
+            { kanji: "売", arti: "Jual (U/Bai)", ruby: f("売", "う") },
+            { kanji: "買", arti: "Beli (Ka/Bai)", ruby: f("買", "か") },
+            { kanji: "勉", arti: "Berusaha / Belajar (Ben)", ruby: f("勉", "べん") },
+            { kanji: "強", arti: "Kuat (Tsuyo/Kyou)", ruby: f("強", "つよ") },
+            { kanji: "歩", arti: "Berjalan (Aru/Ho)", ruby: f("歩", "ある") },
+            { kanji: "走", arti: "Berlari (Hashi/Sou)", ruby: f("走", "はし") },
+            { kanji: "鳥", arti: "Burung (Tori/Chou)", ruby: f("鳥", "とり") },
+            { kanji: "肉", arti: "Daging (Niku)", ruby: f("肉", "にく") },
+            { kanji: "魚", arti: "Ikan (Sakana/Gyo)", ruby: f("魚", "さかな") },
+            { kanji: "青", arti: "Biru (Ao/Sei)", ruby: f("青", "あお") },
+            { kanji: "赤", arti: "Merah (Aka/Seki)", ruby: f("赤", "あか") }
+        ];
+
+        // STATE & LOGIC
         let currentMode = 'flashcard';
+        let currentKanjiLevel = 'N5';
         const babSelect = document.getElementById('bab-select');
         const chapterControls = document.getElementById('chapter-controls');
+        const scrambleBabSelect = document.getElementById('scramble-bab-select');
+        const scrambleChapterControls = document.getElementById('scramble-chapter-controls');
 
-        // Fungsi Tukar Mode
         function switchMode(mode) {
             currentMode = mode;
+            document.querySelectorAll('.mode-nav button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
             
-            // Atur tombol aktif
-            document.getElementById('btn-mode-flashcard').classList.remove('active');
-            document.getElementById('btn-mode-quiz').classList.remove('active');
-            document.getElementById('btn-mode-kanji').classList.remove('active');
             document.getElementById('btn-mode-' + mode).classList.add('active');
-
-            // Atur tampilan section
-            document.getElementById('flashcard-section').classList.remove('active');
-            document.getElementById('quiz-section').classList.remove('active');
-            document.getElementById('kanji-section').classList.remove('active');
             document.getElementById(mode + '-section').classList.add('active');
 
-            // Atur Dropdown Pilihan Bab
-            if (mode === 'kanji') {
+            if (mode === 'kanji' || mode === 'scramble') {
                 chapterControls.style.display = 'none';
-                startKanjiQuiz();
+                scrambleChapterControls.style.display = mode === 'scramble' ? 'block' : 'none';
+                if (mode === 'kanji') startKanjiQuiz();
+                if (mode === 'scramble') {
+                    populateScrambleDropdown();
+                    startScrambleQuiz();
+                }
             } else {
                 chapterControls.style.display = 'block';
+                scrambleChapterControls.style.display = 'none';
                 populateDropdown(mode);
             }
         }
 
-        // Isi Dropdown sesuai mode (Kotoba 1-50, Kuis pakai data quizData)
+        function populateScrambleDropdown() {
+            scrambleBabSelect.innerHTML = '';
+            for (let i = 1; i <= 25; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Bab ${i}`;
+                scrambleBabSelect.appendChild(opt);
+            }
+            scrambleBabSelect.value = currentScrambleBab;
+        }
+
         function populateDropdown(mode) {
             babSelect.innerHTML = '';
             if (mode === 'flashcard') {
@@ -2000,13 +2365,18 @@
             }
         });
 
-        // ================= LOGIKA FLASHCARD =================
+        scrambleBabSelect.addEventListener('change', () => {
+            currentScrambleBab = Number(scrambleBabSelect.value);
+            startScrambleQuiz();
+        });
+
+        // Flashcard Logic
         let fcCurrentBab = 1, fcCurrentIndex = 0;
         const card = document.getElementById('flashcard');
         
         function loadFlashcard() {
             card.classList.remove('flipped');
-            const data = kotobaData[fcCurrentBab];
+            const data = kotobaData[Number(fcCurrentBab)];
             if (!data || data.length === 0) {
                 document.getElementById('fc-id').innerHTML = `<span style="color:red;font-size:16px;">Data belum ada.</span>`;
                 document.getElementById('fc-jp').innerHTML = "-";
@@ -2024,24 +2394,20 @@
             document.getElementById('fc-btn-next').disabled = (fcCurrentIndex === data.length - 1);
         }
 
-        card.addEventListener('click', () => { if(kotobaData[fcCurrentBab]) card.classList.toggle('flipped'); });
+        card.addEventListener('click', () => { if(kotobaData[Number(fcCurrentBab)]) card.classList.toggle('flipped'); });
         document.getElementById('fc-btn-next').addEventListener('click', (e) => {
-            e.stopPropagation(); if (kotobaData[fcCurrentBab] && fcCurrentIndex < kotobaData[fcCurrentBab].length - 1) { fcCurrentIndex++; loadFlashcard(); }
+            e.stopPropagation(); if (kotobaData[Number(fcCurrentBab)] && fcCurrentIndex < kotobaData[Number(fcCurrentBab)].length - 1) { fcCurrentIndex++; loadFlashcard(); }
         });
         document.getElementById('fc-btn-prev').addEventListener('click', (e) => {
-            e.stopPropagation(); if (kotobaData[fcCurrentBab] && fcCurrentIndex > 0) { fcCurrentIndex--; loadFlashcard(); }
+            e.stopPropagation(); if (kotobaData[Number(fcCurrentBab)] && fcCurrentIndex > 0) { fcCurrentIndex--; loadFlashcard(); }
         });
 
-        // ================= LOGIKA KUIS SOAL =================
-        let quizCurrentData = [];
-        let quizIndex = 0, quizScore = 0;
-
+        // Kuis Logic
+        let quizCurrentData = [], quizIndex = 0, quizScore = 0;
         function startQuiz() {
             document.getElementById('quiz-container').style.display = 'block';
             document.getElementById('quiz-result').style.display = 'none';
             quizCurrentData = quizData[babSelect.value];
-            // Acak urutan soal
-            quizCurrentData.sort(() => Math.random() - 0.5);
             quizIndex = 0; quizScore = 0;
             showQuizQuestion();
         }
@@ -2050,10 +2416,8 @@
             const qData = quizCurrentData[quizIndex];
             document.getElementById('quiz-progress').textContent = `Soal ${quizIndex + 1} / ${quizCurrentData.length}`;
             document.getElementById('quiz-question').innerHTML = qData.q;
-            
             const optionsContainer = document.getElementById('quiz-options');
             optionsContainer.innerHTML = '';
-            
             qData.options.forEach((optText, idx) => {
                 const btn = document.createElement('div');
                 btn.className = 'quiz-option';
@@ -2066,45 +2430,144 @@
         function handleQuizAnswer(selectedBtn, selectedIdx, correctIdx) {
             const options = document.querySelectorAll('#quiz-options .quiz-option');
             options.forEach(opt => opt.classList.add('disabled'));
-
-            if (selectedIdx === correctIdx) {
-                selectedBtn.classList.add('correct');
-                quizScore++;
-            } else {
-                selectedBtn.classList.add('wrong');
-                options[correctIdx].classList.add('correct');
-            }
-
+            if (selectedIdx === correctIdx) { selectedBtn.classList.add('correct'); quizScore++; } 
+            else { selectedBtn.classList.add('wrong'); options[correctIdx].classList.add('correct'); }
             setTimeout(() => {
                 quizIndex++;
-                if (quizIndex < quizCurrentData.length) {
-                    showQuizQuestion();
-                } else {
-                    endQuiz('quiz');
-                }
-            }, 1500); // Jeda 1.5 detik sebelum ke soal berikutnya
+                if (quizIndex < quizCurrentData.length) showQuizQuestion();
+                else endQuiz('quiz');
+            }, 1500);
         }
 
-        // ================= LOGIKA KANJI N5 =================
-        let kanjiQuestions = [];
-        let kanjiIndex = 0, kanjiScore = 0;
+        // Susun Kalimat Logic (Dengan Pengecoh)
+        const scrambleDataByChapter = {
+            1: scrambleDataBab1to5.slice(0, 6),
+            2: scrambleDataBab1to5.slice(6, 12),
+            3: scrambleDataBab1to5.slice(12, 18),
+            4: scrambleDataBab1to5.slice(18, 24),
+            5: scrambleDataBab1to5.slice(24, 30),
+            6: scrambleDataBab1to5.slice(30, 50),
+            7: scrambleDataBab1to5.slice(50, 70),
+            8: scrambleDataBab1to5.slice(70, 90),
+            9: scrambleDataBab1to5.slice(90, 110),
+            10: scrambleDataBab1to5.slice(110)
+        };
+        let currentScrambleBab = 1;
+        let scrambleQueue = [], scrambleIndex = 0, scrambleScore = 0, currentScrambleItem = null, userSelectedWords = [];
+        function startScrambleQuiz() {
+            document.getElementById('scramble-container').style.display = 'block';
+            document.getElementById('scramble-result').style.display = 'none';
+            scrambleIndex = 0; scrambleScore = 0;
+            scrambleQueue = [...(scrambleDataByChapter[currentScrambleBab] || [])].sort(() => Math.random() - 0.5);
+            if (scrambleQueue.length === 0) {
+                document.getElementById('scramble-progress').textContent = `Bab ${currentScrambleBab} belum memiliki soal`;
+                document.getElementById('scramble-prompt').textContent = 'Data susun kalimat untuk bab ini belum tersedia.';
+                document.getElementById('scramble-target').innerHTML = '';
+                document.getElementById('scramble-pool').innerHTML = '';
+                return;
+            }
+            loadScrambleQuestion();
+        }
+
+        function loadScrambleQuestion() {
+            if (scrambleIndex >= scrambleQueue.length) { endQuiz('scramble'); return; }
+            currentScrambleItem = scrambleQueue[scrambleIndex];
+            userSelectedWords = [];
+            document.getElementById('scramble-progress').textContent = `Soal ${scrambleIndex + 1} / ${scrambleQueue.length}`;
+            document.getElementById('scramble-prompt').textContent = currentScrambleItem.translation;
+            renderScrambleUI();
+        }
+
+        function renderScrambleUI() {
+            const targetBox = document.getElementById('scramble-target');
+            const poolBox = document.getElementById('scramble-pool');
+            targetBox.innerHTML = ''; poolBox.innerHTML = '';
+
+            userSelectedWords.forEach((wordObj, idx) => {
+                const chip = document.createElement('div');
+                chip.className = 'word-chip';
+                chip.innerHTML = wordObj.text;
+                chip.onclick = () => { userSelectedWords.splice(idx, 1); renderScrambleUI(); };
+                targetBox.appendChild(chip);
+            });
+
+            if (userSelectedWords.length === 0) {
+                targetBox.innerHTML = '<span style="color: #94a3b8; font-size: 13px;">Ketuk balok di bawah untuk menyusun kalimat</span>';
+            }
+
+            // Gabungkan kata asli dan kata pengecoh ke dalam pool
+            if (!currentScrambleItem.shuffledPool) {
+                let fullPool = [...currentScrambleItem.words, ...(currentScrambleItem.distractors || [])];
+                let pool = fullPool.map((w, i) => ({ id: i, text: w }));
+                currentScrambleItem.shuffledPool = pool.sort(() => Math.random() - 0.5);
+            }
+
+            currentScrambleItem.shuffledPool.forEach((wordObj) => {
+                const isSelected = userSelectedWords.some(item => item.id === wordObj.id);
+                const chip = document.createElement('div');
+                chip.className = 'word-chip' + (isSelected ? ' selected' : '');
+                chip.innerHTML = wordObj.text;
+                chip.onclick = () => { if (!isSelected) { userSelectedWords.push(wordObj); renderScrambleUI(); } };
+                poolBox.appendChild(chip);
+            });
+        }
+
+        function resetScrambleCurrent() { userSelectedWords = []; renderScrambleUI(); }
+
+        function checkScrambleAnswer() {
+            if (userSelectedWords.length === 0) return;
+            const stripHtml = (html) => {
+                let tmp = document.createElement("DIV");
+                tmp.innerHTML = html;
+                return tmp.textContent || tmp.innerText || "";
+            };
+            const userString = userSelectedWords.map(w => stripHtml(w.text)).join('');
+            const correctString = currentScrambleItem.words.map(w => stripHtml(w)).join('');
+
+            if (userString === correctString) {
+                scrambleScore++; alert('Benar! 🎉');
+            } else {
+                alert(`Kurang tepat. Jawaban yang benar:\n${currentScrambleItem.words.map(w => stripHtml(w)).join(' ')}`);
+            }
+            currentScrambleItem.shuffledPool = null;
+            scrambleIndex++; loadScrambleQuestion();
+        }
+
+        // Kanji N5 & N4 Logic
+        let kanjiQuestions = [], kanjiIndex = 0, kanjiScore = 0;
+        
+        function selectKanjiLevel(level) {
+            currentKanjiLevel = level;
+            document.getElementById('btn-kanji-n5').classList.remove('active');
+            document.getElementById('btn-kanji-n4').classList.remove('active');
+            document.getElementById('btn-kanji-' + level.toLowerCase()).classList.add('active');
+            startKanjiQuiz();
+        }
 
         function startKanjiQuiz() {
             document.getElementById('kanji-container').style.display = 'block';
             document.getElementById('kanji-result').style.display = 'none';
             kanjiIndex = 0; kanjiScore = 0;
             
-            // Bikin 10 soal acak dari data Kanji
+            const selectedData = (currentKanjiLevel === 'N5') ? kanjiN5Data : kanjiN4Data;
+            
+            if (!selectedData || selectedData.length === 0) {
+                alert(`Data Kanji ${currentKanjiLevel} belum diisi.`);
+                return;
+            }
+
             kanjiQuestions = [];
-            let shuffledKanji = [...kanjiN5Data].sort(() => Math.random() - 0.5);
-            for(let i=0; i<10; i++) {
+            let shuffledKanji = [...selectedData].sort(() => Math.random() - 0.5);
+            let totalKanjiQ = Math.min(10, shuffledKanji.length);
+
+            for(let i=0; i<totalKanjiQ; i++) {
                 let correctItem = shuffledKanji[i];
-                let wrongOptions = kanjiN5Data.filter(k => k.kanji !== correctItem.kanji).sort(() => Math.random() - 0.5).slice(0, 3);
+                let wrongOptions = selectedData.filter(k => k.kanji !== correctItem.kanji).sort(() => Math.random() - 0.5).slice(0, 3);
                 let allOptions = [correctItem, ...wrongOptions].sort(() => Math.random() - 0.5);
                 let correctIdx = allOptions.findIndex(o => o.kanji === correctItem.kanji);
                 
                 kanjiQuestions.push({
-                    q: correctItem.kanji,
+                    q: correctItem.ruby || correctItem.kanji,
                     options: allOptions.map(o => o.arti),
                     answer: correctIdx
                 });
@@ -2114,12 +2577,10 @@
 
         function showKanjiQuestion() {
             const qData = kanjiQuestions[kanjiIndex];
-            document.getElementById('kanji-progress').textContent = `Soal ${kanjiIndex + 1} / 10`;
-            document.getElementById('kanji-question').textContent = qData.q;
-            
+            document.getElementById('kanji-progress').textContent = `Soal ${kanjiIndex + 1} / ${kanjiQuestions.length} (${currentKanjiLevel})`;
+            document.getElementById('kanji-question').innerHTML = qData.q;
             const optionsContainer = document.getElementById('kanji-options');
             optionsContainer.innerHTML = '';
-            
             qData.options.forEach((optText, idx) => {
                 const btn = document.createElement('div');
                 btn.className = 'quiz-option';
@@ -2132,41 +2593,34 @@
         function handleKanjiAnswer(selectedBtn, selectedIdx, correctIdx) {
             const options = document.querySelectorAll('#kanji-options .quiz-option');
             options.forEach(opt => opt.classList.add('disabled'));
-
-            if (selectedIdx === correctIdx) {
-                selectedBtn.classList.add('correct');
-                kanjiScore++;
-            } else {
-                selectedBtn.classList.add('wrong');
-                options[correctIdx].classList.add('correct');
-            }
-
+            if (selectedIdx === correctIdx) { selectedBtn.classList.add('correct'); kanjiScore++; } 
+            else { selectedBtn.classList.add('wrong'); options[correctIdx].classList.add('correct'); }
             setTimeout(() => {
                 kanjiIndex++;
-                if (kanjiIndex < 10) showKanjiQuestion();
+                if (kanjiIndex < kanjiQuestions.length) showKanjiQuestion();
                 else endQuiz('kanji');
             }, 1500);
         }
 
-        // ================= AKHIR KUIS (TAMPILKAN SKOR) =================
         function endQuiz(type) {
             let score, total, containerId, resultId, scoreTextId, feedbackId;
-            
             if (type === 'quiz') {
                 score = quizScore; total = quizCurrentData.length;
                 containerId = 'quiz-container'; resultId = 'quiz-result';
                 scoreTextId = 'quiz-score-text'; feedbackId = 'quiz-feedback-text';
+            } else if (type === 'scramble') {
+                score = scrambleScore; total = scrambleQueue.length;
+                containerId = 'scramble-container'; resultId = 'scramble-result';
+                scoreTextId = 'scramble-score-text'; feedbackId = 'scramble-feedback-text';
             } else {
-                score = kanjiScore; total = 10;
+                score = kanjiScore; total = kanjiQuestions.length;
                 containerId = 'kanji-container'; resultId = 'kanji-result';
                 scoreTextId = 'kanji-score-text'; feedbackId = null;
             }
 
             document.getElementById(containerId).style.display = 'none';
             document.getElementById(resultId).style.display = 'block';
-            
-            // Hitung nilai skala 100
-            let finalScore = Math.round((score / total) * 100);
+            let finalScore = total > 0 ? Math.round((score / total) * 100) : 0;
             document.getElementById(scoreTextId).textContent = finalScore;
 
             if (feedbackId) {
@@ -2178,9 +2632,7 @@
             }
         }
 
-        // Inisialisasi awal (Tampilkan Flashcard saat pertama buka)
         populateDropdown('flashcard');
-
     </script>
 </body>
 </html>
